@@ -1,5 +1,4 @@
 import streamlit as st
-from flow import SelfHealingResearchFlow
 
 st.set_page_config(page_title="Multi-Agent Research Crew", page_icon="🤖", layout="wide")
 st.title("Multi-Agent Research Crew")
@@ -11,9 +10,10 @@ topic = st.text_input(
 )
 
 if st.button("Launch Research Crew", type="primary", disabled=not topic.strip()):
-    flow = SelfHealingResearchFlow()
-
     with st.status("Research flow is running...", expanded=True) as status:
+        from flow import SelfHealingResearchFlow
+
+        flow = SelfHealingResearchFlow()
         final_state = flow.kickoff(inputs={"topic": topic})
 
         if final_state.status == "approved":
