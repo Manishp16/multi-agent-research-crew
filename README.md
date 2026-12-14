@@ -92,6 +92,8 @@ python -m venv .venv
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
+The dependency manifest includes CrewAI's `google-genai` extra, required for its native Gemini provider.
+
 Set the values in `.env`, then start the app:
 
 ```powershell

@@ -1,5 +1,5 @@
 streamlit==1.68.0
-crewai==1.15.52
+crewai[google-genai]==1.15.52
 crewai-tools==1.15.52
 python-dotenv==1.2.4
 notion-client==3.1.0
